@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebun Mentari — Game Berkebun</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud-top">
+    <div class="brand">🌻 <strong>Kebun Mentari</strong> <span class="tag">game berkebun</span></div>
+    <div class="stat" id="stat-day" title="Hari dalam game">Hari 1</div>
+    <div class="season" id="stat-season" title="Kalender musim">
+      <span id="season-name">Musim Semi</span>
+      <span id="season-dots" class="dots"></span>
+    </div>
+    <div class="stat" id="stat-weather" title="Cuaca hari ini">☀️ Cerah</div>
+    <div class="stat coins" id="stat-coins" title="Koin">🪙 40</div>
+    <div class="stat" id="stat-energy" title="Energi harian">⚡ 20/20</div>
+    <div class="stat water" id="stat-water" title="Air di kaleng penyiram">💧 10/10</div>
+    <div class="stat" id="stat-beauty" title="Poin keindahan kebun">🌸 0</div>
+  </header>
+
+  <main>
+    <aside id="panel-left" class="panel">
+      <section>
+        <h2>🎒 Inventaris Benih</h2>
+        <ul id="seed-list" class="inv"></ul>
+        <p class="note">Klik benih untuk memilih, lalu klik petak. Beli = +1 benih.</p>
+      </section>
+      <section>
+        <h2>🧺 Inventaris Panen</h2>
+        <ul id="harvest-list" class="inv"></ul>
+        <button id="sell-all" class="btn gold">Jual Semua Panen</button>
+      </section>
+    </aside>
+
+    <section id="garden-wrap">
+      <canvas id="garden" width="680" height="600"></canvas>
+      <div id="toast" aria-live="polite"></div>
+    </section>
+
+    <aside id="panel-right" class="panel">
+      <section>
+        <h2>🛠 Perkakas</h2>
+        <div id="tool-belt"></div>
+        <div id="in-hand" class="inhand">
+          <span class="inhand-label">Di tangan:</span>
+          <span id="inhand-icon" class="inhand-icon"></span>
+          <span id="inhand-name">Kaleng Penyiram</span>
+        </div>
+      </section>
+      <section>
+        <h2>📋 Misi Harian</h2>
+        <div id="quest" class="quest"></div>
+      </section>
+      <section>
+        <h2>⛲ Sumur &amp; Hari</h2>
+        <button id="refill" class="btn blue">💧 Isi Ulang Kaleng di Sumur</button>
+        <button id="sleep" class="btn green">🌙 Tidur — Hari Berikutnya</button>
+        <button id="mute" class="btn ghost">🔊 Suara: Nyala</button>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="hint">
+    <span><b>1</b> Cangkul</span><span><b>2</b> Tanam</span><span><b>3</b> Siram</span><span><b>4</b> Panen</span>
+    <span><b>Q</b> ganti benih</span><span><b>R</b> isi kaleng</span><span><b>Spasi</b> tidur</span><span><b>M</b> suara</span>
+    <span class="spacer"></span>
+    <span>Hujan menyiram gratis · tanah basah tumbuh lebih cepat · tanam di musim favoritnya</span>
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
